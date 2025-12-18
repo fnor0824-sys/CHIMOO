@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Norfatin – Portfolio</title>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  scroll-behavior: smooth;
+  background-image: url('background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* NAVIGATION */
+nav { background-color: rgba(255,255,255,0.9); color: #008080; display: flex; justify-content: space-between; align-items: center; padding: 10px 30px; position: sticky; top: 0; z-index: 100; }
+nav .logo { font-size: 22px; font-weight: bold; }
+nav ul { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
+nav ul li a { text-decoration: none; color: #008080; font-weight: 600; transition: 0.3s; }
+nav ul li a:hover { color: #00bfff; }
+nav .social-icons a { margin-left: 15px; color: #008080; font-size: 20px; transition: 0.3s; text-decoration: none; }
+nav .social-icons a:hover { color: #00bfff; }
+#clock { font-size: 16px; color: #008080; font-weight: 600; margin-left: 15px; }
+
+/* SPOTIFY + GIFS */
+.spotify-gifs { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 10px 0; flex-wrap: wrap; }
+.spotify-gifs img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; transition: transform 0.5s; }
+.spotify-gifs img:hover { transform: scale(1.2) rotate(10deg); }
+
+/* HEADER */
+header { text-align: center; padding: 80px 20px; background: rgba(0,0,0,0.4); animation: fadeDown 1s ease forwards; }
+header img { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #fff; margin-bottom: 15px; object-fit: cover; }
+#typing-text { font-size: 32px; font-weight: 700; min-height: 45px; white-space: nowrap; border-right: 3px solid white; display: inline-block; overflow: hidden; }
+
+/* SECTION */
+section { max-width: 900px; margin: auto; padding: 40px 20px; background: rgba(0,0,0,0.35); border-radius: 15px; opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+section.show { opacity: 1; transform: translateY(0); }
+h2 { border-left: 5px solid white; padding-left: 10px; font-size: 28px; margin-bottom: 20px; color: white; }
+
+/* ABOUT */
+.about-container { display: flex; align-items: center; justify-content: center; gap: 30px; }
+.about-photo-circle { width: 200px; height: 200px; border-radius: 50%; border: 4px solid white; object-fit: cover; box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+.about-text { max-width: 500px; line-height: 1.7; }
+
+/* FLEX BOX */
+.flex-list { display: flex; flex-wrap: wrap; gap: 15px; }
+.box { background: rgba(255, 255, 255, 0.2); padding: 12px 20px; border-radius: 10px; flex: 1 1 40%; text-align: center; transition: transform 0.5s, background 0.5s; }
+.box:hover { transform: scale(1.05); background: rgba(255, 255, 255, 0.35); }
+
+/* GALLERY */
+.circle-gallery { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.circle-gallery img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 0 15px rgba(255,255,255,0.5); transition: transform 0.3s; cursor: pointer; }
+.circle-gallery img:hover { transform: scale(1.15) rotate(-5deg); }
+
+/* FAMILY */
+.family-box { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  text-align: center; 
+  max-width: 180px; 
+  margin: 10px; 
+}
+.family-box img { 
+  width: 120px;   /* smaller size */
+  height: 120px;  /* smaller size */
+  border-radius: 50%; 
+  border: 4px solid white; 
+  object-fit: cover; 
+  margin-bottom: 5px; 
+  transition: transform 0.3s; 
+}
+.family-box img:hover { 
+  transform: scale(1.1); 
+}
+.family-box p { 
+  margin: 2px 0; 
+  font-size: 14px; 
+  line-height: 1.3; 
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 700px) {
+  .family-box img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* VIDEO MODAL */
+.video-box { position: relative; display: inline-block; margin: 10px; }
+.video-box img { cursor: pointer; border-radius: 10px; }
+.video-modal { display: none; position: fixed; z-index: 200; left:0; top:0; width:100%; height:100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+.video-content { background: #000; padding: 10px; border-radius: 15px; max-width: 400px; width: 90%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.video-content video { width: 100%; border-radius: 10px; display: block; }
+.video-content .close { color: white; font-size: 30px; font-weight: bold; position: absolute; top: 5px; right: 15px; cursor: pointer; }
+.video-content .close:hover { color: #00bfff; }
+
+/* ACHIEVEMENT */
+.circle-img { width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 15px auto; border: 4px solid white; transition: transform 0.5s; }
+.circle-img img { width: 100%; height: 100%; object-fit: cover; }
+.circle-img:hover { transform: scale(1.1); }
+
+/* CONTACT */
+#contact { text-align: center; padding: 40px 20px; background: rgba(0,0,0,0.35); border-radius: 15px; margin-top: 40px; }
+#contact img { width: 60px; height: 60px; transition: transform 0.3s; cursor: pointer; }
+#contact img:hover { transform: scale(1.2); }
+
+/* FOOTER */
+footer { background: rgba(255,255,255,0.9); text-align: center; padding: 15px; color: #008080; font-size: 14px; margin-top: 40px; }
+
+/* ANIMATIONS */
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-50px);} to { opacity: 1; transform: translateY(0);} }
+
+@media (max-width: 700px) {
+  .about-container { flex-direction: column; text-align: center; }
+  .about-photo-circle { width: 200px; height: 200px; }
+  .spotify-gifs { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">Norfatin</div>
+  <ul>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#family">Family</a></li>
+    <li><a href="#achievement">Achievement</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact Me</a></li>
+  </ul>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <span id="clock"></span>
+  </div>
+</nav>
+
+<!-- SPOTIFY + GIFS -->
+<div class="spotify-gifs">
+  <iframe src="https://open.spotify.com/embed/track/3A02hWQ2ebOFDWSbAMNnpw?utm_source=generator" width="300" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <img src="gif1.gif"><img src="gif2.gif"><img src="gif3.gif"><img src="gif4.gif"><img src="gif5.gif">
+  <img src="gif6.gif"><img src="gif7.gif"><img src="gif8.gif"><img src="gif9.gif"><img src="gif10.gif"><img src="gif11.gif">
+</div>
+
+<!-- HEADER -->
+<header>
+  <img src="hye.jpg" alt="Header Photo">
+  <h1 id="typing-text"></h1>
+  <p>and I'm an Information Management Student</p>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about-container">
+    <img src="profile.jpg" alt="Norfatin Photo" class="about-photo-circle">
+    <div class="about-text">
+      <p>Hi! I'm <b>Norfatin</b> and I’m 20 years old. I am the fifth child in a family of six siblings, which has taught me the values of patience, teamwork, and caring for others from a young age. I currently live in the peaceful village of Kampung Sawah Bahru in Labis, Johor, where I have grown up surrounded by family, nature, and a strong sense of community. I’m passionate about learning, exploring new opportunities, and creating meaningful experiences that combine my creativity and skills. Every day, I strive to balance my personal growth with supporting and cherishing my loved ones, who have shaped me into the person I am today.</p>
+      <p>I’m passionate about digital archiving, web design, and multimedia editing. My goal is to combine creativity and information skills to build something useful and inspiring!</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>My Skills</h2>
+  <div class="flex-list">
+    <div class="box">HTML – 60%</div>
+    <div class="box">C++ – 65%</div>
+    <div class="box">Canva Design – 95%</div>
+    <div class="box">Video Editing – 80%</div>
+    <div class="box">Microsoft Office – 88%</div>
+    <div class="box">Communication – 80%</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>My Gallery</h2>
+
+  <!-- FRIENDS with local & external video -->
+  <div class="gallery-category">
+    <h3>Little memories, big feelings</h3>
+    <div class="circle-gallery">
+      <div class="video-box">
+        <img src="friends1.jpg" onclick="openVideo('modal1')">
+        <div class="video-modal" id="modal1"><div class="video-content"><span class="close" onclick="closeVideo('modal1')">&times;</span><video controls><source src="kawan1.mp4" type="video/mp4"></video></div></div>
+      </div>
+      <div class="video-box">
+        <img src="friends2.jpg" onclick="openVideo('modal2')">
+        <div class="video-modal" id="modal2"><div class="video-content"><span class="close" onclick="closeVideo('modal2')">&times;</span><video controls><source src="kawan2.mp4" type="video/mp4"></video></div></div>
+       <div class="video-box">
+        <img src="friends3.jpg" onclick="openVideo('modal3')">
+        <div class="video-modal" id="modal3"><div class="video-content"><span class="close" onclick="closeVideo('modal3')">&times;</span><video controls><source src="kawan3.mp4" type="video/mp4"></video></div></div>
+      </div>
+     <div class="video-box">
+     <img src="friends4.jpg" onclick="openVideo('modal4')">
+     <div class="video-modal" id="modal4"><div class="video-content"><span class="close" onclick="closeVideo('modal4')">&times;</span><video controls><source src="kawan4.mov" type="video/mp4"></video></div></div>
+      </div>
+  </div>
+ </div>
+
+  <!-- SEA -->
+  <div class="gallery-category">
+    <h3>My Collection of Sea</h3>
+    <div class="circle-gallery">
+      <img src="sea1.jpg"><img src="sea2.jpg"><img src="sea3.jpg"><img src="sea4.jpg">
+    </div>
+  </div>
+
+  <!-- SUNSET -->
+  <div class="gallery-category">
+    <h3>My Collection of Sunset</h3>
+    <div class="circle-gallery">
+      <img src="sunset1.jpg"><img src="sunset2.jpg"><img src="sunset3.jpg"><img src="sunset4.jpg">
+    </div>
+  </div>
+
+  <!-- FOOD -->
+  <div class="gallery-category">
+    <h3>My Favorite Food</h3>
+    <div class="circle-gallery">
+      <img src="food1.jpg"><img src="food2.jpg"><img src="food3.jpg"><img src="food4.jpg">
+    </div>
+  </div>
+
+  <!-- HOBBY -->
+  <div class="gallery-category">
+    <h3>My Hobby</h3>
+    <div class="circle-gallery">
+      <img src="hobby1.jpg"><img src="hobby2.jpg"><img src="hobby3.jpg"><img src="hobby4.jpg">
+    </div>
+  </div>
+
+</section>
+
+<!-- FAMILY -->
+<section id="family">
+  <h2>My Family</h2>
+  <p style="text-align:center; line-height:1.7; margin-bottom:20px;">
+    Family is my greatest blessing. They are my support system, my safe place, and the reason I keep moving forward.
+    Every moment we share becomes a memory I will treasure forever.
+  </p>
+
+  <div class="flex-list">
+    <div class="box">
+      <img src="emak.jpg" style="width:100%; border-radius:15px; margin-bottom:10px;">
+      <h3>Strong, kind, unstoppable-my Mom 💖</h3>
+      <p>This is my beloved mom. To me, she means everything without her, my spirit would be lost. She is a strong woman; even after Dad passed away, she remained resilient in raising us siblings. Now she facing cancer, I pray she stays strong and brave through this battle. ❤️.</p>
+    </div>
+    <div class="box">
+      <img src="angah.jpg" style="width:100%; border-radius:15px; margin-bottom:10px;">
+      <h3>Memories with my brother</h3>
+      <p>This is a memory with my brother when I was 6 years old. At that time, he was my companion in a coloring contest, and I was so happy to win 3rd place! 🎨🏅</p>
+    </div>
+    <div class="box">
+      <img src="raya.jpg" style="width:100%; border-radius:15px; margin-bottom:10px;">
+      <h3>Memories with Family</h3>
+      <p>This photo was taken during Hari Raya in 2024. Even though it only shows half of my siblings, it still means so much to me. It’s not easy for all of us to be together in one place, with everyone busy with work and their own commitments. Moments like this remind me of how precious family time is, and how grateful I am to share laughter, love, and memories with my brothers and sisters even if only a few of us could make it into the frame. I hope one day we can have a photo with all of us together, but for now, I’ll cherish this special moment. 🌙❤️</p>
+    </div>
+    <div class="box">
+      <img src="dedek.jpg" style="width:100%; border-radius:15px; margin-bottom:10px;">
+      <h3>The best brother award goes to… him! 🏆</h3>
+      <p>This is my only younger brother, and to me, he is incredibly special. Even though some people may underestimate him, I know he is truly amazing. He is also an athlete, representing Segamat in cricket all the way to the MSSJ (Johor State School Sports Council). I’m so proud of his hard work, dedication, and achievements! 🏏❤️</p>
+    </div>
+  </div>
+</section>
+ 
+
+<!-- ACHIEVEMENT -->
+<section id="achievement">
+  <h2>My Achievement</h2>
+  <div class="flex-list">
+    <div class="box"><div class="circle-img"><img src="lompat jauh 2017.jpg"></div>🏅 Naib Johan Lompat Jauh (2017)</div>
+    <div class="box"><div class="circle-img"><img src="4x1 2019.jpg"></div>🥉 Tempat Ketiga 4 x 100m (2019)</div>
+    <div class="box"><div class="circle-img"><img src="4x4 2019.jpg"></div>🏆 Johan 4 x 400m (2019)</div>
+    <div class="box"><div class="circle-img"><img src="2020.jpg"></div>🥉 Tempat Ketiga 4 x 100m (2020)</div>
+    <div class="box"><div class="circle-img"><img src="2022.jpg"></div>🏅 Naib Johan 4 x 400m (2022)</div>
+    <div class="box"><div class="circle-img"><img src="futsal.jpg"></div>🥈 Naib Johan Futsal Wanita Sport Night Sesi 23/24(UiTM)</div>
+    <div class="box"><div class="circle-img"><img src="intern.jpg"></div>🥈 Tempat Ketiga Sukan Dalaman Pejabat Tanah Dan Daerah Kecil Labis (2025 Internship)</div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="flex-list">
+    <div class="box"><div class="circle-img"><img src="SK SAWAH BAHRU.jpeg"></div>🏫 SK SAWAH BAHRU – UPSR (2012-2017)</div>
+    <div class="box"><div class="circle-img"><img src="SA SAWAH BAHRU.jpg"></div>🏫 SEKOLAH AGAMA KAMPUNG SAWAH BAHRU – UPKK (2012-2016)</div>
+    <div class="box"><div class="circle-img"><img src="SA ISMAIL ARIFFIN.jpeg"></div>🏫 SEKOLAH AGAMA ISMAIL ARIFFIN – SDEA & SDKA (2017-2018)</div>
+    <div class="box"><div class="circle-img"><img src="smk kamarul arifin.jpeg"></div>🏫 SMK Kaamrul Ariffin – SPM (2022)</div>
+    <div class="box"><div class="circle-img"><img src="UITM.jpeg"></div>🎓 Diploma in Information Management – UiTM SEGAMAT (2023–Present)</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="flex-list">
+    <div class="box">💼 Internship at Pejabat Tanah Daerah Kecil Labis (2025)</div>
+    <div class="box">💼 Work as Sale Promoter (2023)</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="flex-list" style="justify-content:center; gap:30px;">
+    <a href="https://www.instagram.com/nrfateen._?igsh=MTU0dWt4dWFkaTBvbQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"><img src="instagram.jpeg" alt="Instagram"></a>
+    <a href="https://www.tiktok.com/@whoesme._?_r=1" target="_blank" rel="noopener noreferrer"><img src="tiktok.png" alt="TikTok"></a>
+    <a href="https://www.lemon8-app.com/@whoesme._?region=my" target="_blank" rel="noopener noreferrer"><img src="lemon8.png" alt="Lemon8"></a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Norfatin | All Rights Reserved</p>
+</footer>
+
+<script>
+// Clock
+function updateClock() {
+  const el = document.getElementById("clock");
+  if (el) el.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kuala_Lumpur" });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Typing Effect
+const text = "Hello, it's me Norfatin";
+let index = 0;
+function typeEffect() {
+  const typingText = document.getElementById("typing-text");
+  if (!typingText) return;
+  if (index < text.length) {
+    typingText.textContent += text.charAt(index);
+    index++;
+    setTimeout(typeEffect, 100);
+  }
+}
+typeEffect();
+
+// Section Fade Animation
+const sections = document.querySelectorAll("section");
+function revealSections() {
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) sec.classList.add("show");
+  });
+}
+window.addEventListener("scroll", revealSections);
+window.addEventListener("load", revealSections);
+
+// Video modal functions
+function openVideo(modalIdOrUrl){
+  if (modalIdOrUrl.startsWith("http")) { window.open(modalIdOrUrl, "_blank"); return; }
+  const modal = document.getElementById(modalIdOrUrl);
+  if (!modal) return;
+  const video = modal.querySelector("video");
+  modal.style.display = "flex";
+  if (video) { video.currentTime = 0; video.play().catch(()=>{}); }
+}
+function closeVideo(modalId){
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  const video = modal.querySelector("video");
+  if (video) { video.pause(); video.currentTime = 0; }
+  modal.style.display = "none";
+}
+
+// Close modal if clicking outside video-content
+document.addEventListener("click", function(e){
+  document.querySelectorAll(".video-modal").forEach(modal=>{
+    if (modal.style.display==="flex") {
+      const content = modal.querySelector(".video-content");
+      if (content && !content.contains(e.target) && !e.target.matches('.video-content *') && !e.target.matches('img')) {
+        closeVideo(modal.id);
+      }
+    }
+  });
+});
+
+// External video click handling
+document.querySelectorAll(".external-video").forEach(img=>{
+  img.addEventListener("click", () => {
+    const url = img.getAttribute("data-external");
+    if (url) openVideo(url);
+  });
+});
+</script>
+
+</body>
+</html>
